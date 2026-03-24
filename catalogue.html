@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Catalogue - God's Grace Store</title>
+    <meta name='description' content='Browse our wide selection of fresh groceries, beverages, snacks, and household essentials at God's Grace Store.'>
+    <link rel='stylesheet' href='styles/main.css'>
+    <link rel='stylesheet' href='styles/components.css'>
+    <link rel='stylesheet' href='styles/responsive.css'>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css'>
+</head>
+<body class="catalogue-page">
+    <header>
+        <nav class='container'>
+            <div class='logo'>
+                <img src="assets/images/icons/LOGO .jpeg" alt="God's Grace Store Logo" class="logo-image" loading="lazy">
+                <span class="logo-text">God's Grace Store</span>
+            </div>
+            <ul class='nav-links'>
+                <li><a href='index.html'>Home</a></li>
+                <li><a href='catalogue.html' class='active'>Catalogue</a></li>
+                <li><a href='about.html'>About</a></li>
+                <li><a href='contacts.html'>Contact</a></li>
+            </ul>
+            <div class='nav-actions'>
+                <button class='cart-button'>
+                    <i class='fas fa-shopping-cart'></i>
+                    Cart
+                    <span class='cart-count'>0</span>
+                </button>
+                <button class='mobile-menu-toggle'>
+                    <i class='fas fa-bars'></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div class='mobile-menu'>
+            <ul>
+                <li><a href='index.html'>Home</a></li>
+                <li><a href='catalogue.html' class='active'>Catalogue</a></li>
+                <li><a href='about.html'>About</a></li>
+                <li><a href='contacts.html'>Contact</a></li>
+            </ul>
+        </div>
+    </header>
+    <section class='page-header'>
+        <div class='container'>
+            <h1 class='page-title'>Our Catalogue</h1>
+            <p class='page-description'>Discover our wide range of quality products</p>
+        </div>
+    </section>
+    
+    <!-- Search and Filter Section -->
+    <section class='search-filter-section'>
+        <div class='container'>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products..." id="searchInput">
+                <button type="button" onclick="storeManager.searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="category-pills">
+                <button class="category-pill active" onclick="storeManager.filterByCategory('all')">All</button>
+                <button class="category-pill" onclick="storeManager.filterByCategory('fresh-produce')">Fresh Produce</button>
+                <button class="category-pill" onclick="storeManager.filterByCategory('beverages')">Beverages</button>
+                <button class="category-pill" onclick="storeManager.filterByCategory('pantry')">Pantry</button>
+                <button class="category-pill" onclick="storeManager.filterByCategory('household')">Household</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class='products-section'>
+        <div class='container'>
+            <div class="product-grid" id="productsGrid">
+                <!-- Fresh Produce -->
+                <div class="product-card fade-in-up" data-category="fresh-produce" data-price="29.99" data-name="Premium Fresh Vegetables" data-rating="4.8">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.04.13.jpeg" alt="Premium Fresh Vegetables" class="product-image" loading="lazy">
+                        <span class="product-badge badge-new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Beverages pack</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <p class="product-description">Get your beverages pack, perfect for your family</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(1)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="fresh-produce" data-price="15.99" data-name="WEETABIX" data-rating="4.9">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.04.37.jpeg" alt="WEETABIX" class="product-image" loading="lazy">
+                        <span class="product-badge badge-popular">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">WEETABIX</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <p class="product-description">Weetabix cereals for your children and loved ones, rich in vitamins and flavor</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(2)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="fresh-produce" data-price="19.99" data-name="Fresh baked treats Selection" data-rating="4.7">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.04.57.jpeg" alt="Fresh baked treats  Selection" class="product-image" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fresh baked treats Selection</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">Premium  biscuits and cookies  from local firms </p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(3)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="product-card fade-in-up" data-category="beverages" data-price="18.99" data-name="Premium Hot Drinks Collection" data-rating="5">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.07.21.jpeg" alt="Premium Hot Drinks sCollection" class="product-image" loading="lazy">
+                        <span class="product-badge badge-popular">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium Hot Drinks Collection</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <p class="product-description">Artisan coffee beans, teas and hot chocolate from premium sources</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(4)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="beverages" data-price="15.99" data-name="Fresh Fruit Juices" data-rating="4.6">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.07.58.jpeg" alt="Fresh Fruit Juices" class="product-image" loading="lazy">
+                        <span class="product-badge badge-new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fresh Fruit Juices</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">100% natural cold-pressed fruit juices</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(5)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="beverages" data-price="12.99" data-name="Premium dental Collection" data-rating="4.8">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.08.12.jpeg" alt="Premium dental Collection" class="product-image" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium dental Collection</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">Natural mineral and herbal varieties to keep your oral hygiene in check</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(6)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Pantry -->
+                <div class="product-card fade-in-up" data-category="pantry" data-price="22.99" data-name="Premium  Maize and Wheat Meals  Selection" data-rating="4.5">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.09.43.jpeg" alt="Premium Maize and Wheat Meals Selection" class="product-image" loading="lazy">
+                        <span class="product-badge badge-sale">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium Maize and Wheat Meals Selection</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">Premium Maize and Wheat flour for every occasion</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(7)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="pantry" data-price="19.99" data-name="TP Town " data-rating="4.7">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.10.15.jpeg" alt="TP Town " class="product-image" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Toilet rolls and kitchen rolls</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">Soft and absorbent toilet and kitchen rolls</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(8)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="pantry" data-price="16.99" data-name="Premium baby diapers pack" data-rating="4.9">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.10.57.jpeg" alt="Premium baby diapers pack" class="product-image" loading="lazy">
+                        <span class="product-badge badge-popular">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium baby diapers pack</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <p class="product-description">High-quality baby diapers</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(9)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Household -->
+                <div class="product-card fade-in-up" data-category="household" data-price="24.99" data-name="Eco Cleaning Solutions" data-rating="4.6">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.11.37.jpeg" alt="Eco Cleaning Solutions" class="product-image" loading="lazy">
+                        <span class="product-badge badge-new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Eco Cleaning Solutions</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">Environmentally friendly cleaning products</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(10)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="household" data-price="18.99" data-name="Premium Sanitation Products" data-rating="4.4">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.11.54.jpeg" alt="Premium Sanitation Products" class="product-image" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium Sanitary Products</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">High-quality tissues, towels, and Sanitary products</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(11)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="household" data-price="21.99" data-name="SAUCES" data-rating="4.8">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.12.18.jpeg" alt="SAUCES" class="product-image" loading="lazy">
+                        <span class="product-badge badge-sale">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Essential sauces </h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">Essential sauces for your meals</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(12)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Additional Premium Products -->
+                <div class="product-card fade-in-up" data-category="fresh-produce" data-price="26.99" data-name="Fresh Authentic Pasta" data-rating="4.7">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.12.53.jpeg" alt="Fresh Authentic Pasta" class="product-image" loading="lazy">
+                        <span class="product-badge badge-new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fresh Spaghetti</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="product-description">Spaghetti that drives you nuts for more </p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(13)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="pantry" data-price="23.99" data-name="Majani Chai  Collection" data-rating="4.8">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.13.08.jpeg" alt="Majani Chai Collection" class="product-image" loading="lazy">
+                        <span class="product-badge badge-popular">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kenya's best tea leaves </h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <p class="product-description">Kenyan pride  </p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(14)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-up" data-category="beverages" data-price="17.99" data-name="Premium Vegetable and Flower Oils Collection" data-rating="4.9">
+                    <div class="product-image-container">
+                        <img src="assets/images/icons/WhatsApp Image 2026-03-23 at 13.08.35.jpeg" alt="Premium vegetable and flower oils Collection" class="product-image" loading="lazy">
+                        <span class="product-badge badge-new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium vegetable and flower oils  Collection</h3>
+                        <div class="star-rating">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <p class="product-description">Exquisite vegetable and flower oils of all kinds</p>
+                        <div class="product-price">Price on request</div>
+                        <button class="btn" onclick="storeManager.addToCart(15)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src='assets/scripts/main.js' defer></script>
+    <script src='assets/scripts/animations.js' defer></script>
+</body>
+</html>
